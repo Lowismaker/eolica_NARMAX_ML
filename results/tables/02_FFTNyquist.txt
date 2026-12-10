@@ -1,0 +1,12 @@
+=========================================
+      RESULTADOS DO ENSAIO FFT Nyquist      
+=========================================
+
+     Análise de Frequência (FFT)     
+FREQUÊNCIA DE AMOSTRAGEM   : 5.00 Hz
+TEMPO DE AMOSTRAGEM  : 0.2001 s
+----------------------------------------
+     Critério de Amostragem (Nyquist)     
+FREQUÊNCIA MÁXIMA (f_max)  : 0.9599 Hz
+FREQUÊNCIA SUGERIDA (fs)   : 9.5988 Hz
+TEMPO DE AMOSTRAGEM (Ts)   : 0.1042 s

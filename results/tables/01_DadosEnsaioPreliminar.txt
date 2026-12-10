@@ -1,0 +1,9 @@
+=========================================
+      RESULTADOS DO ENSAIO PRELIMINAR      
+=========================================
+
+Número total de amostras : 151
+Tempo total de ensaio    : 30.0248 segundos
+Amplitude Máxima atingida: 4.6703
+Amplitude Mínima atingida: 0.0290
+Média do sinal de saída  : 2.3737

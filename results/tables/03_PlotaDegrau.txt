@@ -1,0 +1,21 @@
+=========================================
+      RESULTADOS DO ENSAIO AO DEGRAU      
+=========================================
+
+Número total de amostras   : 301
+Tempo total de ensaio      : 30.0124 s
+----------------------------------------
+Tensão Inicial Entrada (u) : 1.0000 V
+Tensão Final Entrada (u)   : 5.0000 V
+Variação do Degrau (du)    : 4.0000 V
+----------------------------------------
+Tensão Inicial Saída (y)   : 0.9275 V
+Tensão Final Saída (y_ss)  : 4.5537 V
+Variação da Saída (dy)     : 3.6262 V
+----------------------------------------
+      INÉRCIA DO SISTEMA      
+----------------------------------------
+Ganho Estático (K)         : 0.9065 V/V
+Instante do Degrau (t0)    : 9.9184 s
+Constante de Tempo (Tau)   : 1.7031 s
+Tempo de Acomodação (2%)   : 2.4962 s

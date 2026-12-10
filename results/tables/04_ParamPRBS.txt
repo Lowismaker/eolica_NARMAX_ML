@@ -1,0 +1,21 @@
+=========================================
+    PARAMETRIZAÇÃO FROLS SYSIDENTPY   
+=========================================
+
+--- 1. REFERÊNCIAS FÍSICAS DA PLANTA ---
+Tempo de Acomodação (ts) : 2.4962 s
+Tempo de Amostragem (Ts)   : 0.1042 s
+
+--- 2. (LAGS) ---
+Número Máximo de Atrasos Calculado: 23.96
+Valor Inteiro Adotado para Busca  : 24
+
+--- 3. PARÂMETROS SYSIDENTPY) ---
+modelo = FROLS(
+    order_selection=False,
+    n_terms=15,
+    ylag=24,
+    xlag=24,
+    info_criteria='bic',
+    estimator='least_squares',
+    basis_function=Polynomial(degree=2)
