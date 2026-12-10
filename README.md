@@ -11,12 +11,12 @@ Repositório público com os dados experimentais, rotinas computacionais, result
 
 ## Resumo da Pesquisa
 
-Este trabalho investiga a identificação empírica da dinâmica não linear de uma bancada emuladora eólica (grupo motor-gerador operando com microinversor *on-grid*), comparando duas abordagens de modelagem em validação cega (**Simulação Livre / *Free-Run***):
+Este trabalho investiga a identificação empírica da dinâmica não linear de uma bancada emuladora eólica (grupo motor-gerador operando com microinversor *on-grid*), comparando e validando duas abordagens de modelagem em **Simulação Livre**:
 
 1. **Identificação de Sistemas Clássica (NARMAX Polinomial):** seleção de estrutura via algoritmo **FROLS** (*Forward Regression Orthogonal Least Squares*) com critério **BIC** (*Bayesian Information Criterion*) na biblioteca **SysIdentPy**.
-2. **Aprendizado de Máquina Regularizado (Scikit-Learn):** regressões **Lasso ($L_1$)**, **Ridge ($L_2$)** e **ElasticNet ($L_1 + L_2$)** aplicadas sobre expansão polinomial de atrasos temporais, utilizando o estimador Lasso como filtro de seleção de atributos.
+2. **Machine Learning (Scikit-Learn):** regressões **Lasso ($L_1$)**, **Ridge ($L_2$)** e **ElasticNet ($L_1 + L_2$)** aplicadas sobre expansão polinomial de atrasos temporais, utilizando o estimador Lasso como filtro de seleção de atributos.
 
-Os experimentos utilizaram excitação por sinal **PRBS** (*Pseudo-Random Binary Sequence*) projetado a partir da análise espectral (FFT/Nyquist) e da constante de tempo da planta obtida em ensaio ao degrau.
+Os experimentos utilizaram excitação por sinal **PRBS** (*Pseudo-Random Binary Sequence*) projetado a partir da análise espectral (FFT/Nyquist) e da constante de tempo aproximada da planta obtida em ensaio ao degrau.
 
 ---
 
@@ -74,7 +74,7 @@ Todos os arquivos `.dat` estão em formato texto simples (uma amostra numérica 
 
 ### 1. Requisitos
 
-- **Python 3.10** (validado em Python `3.10.20`)
+- **Python 3.10**
 
 ### 2. Instalação das dependências
 
@@ -104,12 +104,9 @@ python scripts/06c_NARMAX_BICxAIC.py
 python scripts/06d_NARMAX_GridSearch.py
 python scripts/07_Lasso_Ridge_Elasticnet.py
 ```
-
-> **Dica:** Para execução sem abrir janelas gráficas (modo *headless*), defina a variável de ambiente `MPLBACKEND=Agg` antes de rodar os scripts. Os gráficos e relatórios serão salvos automaticamente em `results/figures/` e `results/tables/`.
-
 ---
 
-## Principais Resultados (Validação em Simulação Livre)
+## Principais Resultados
 
 Resultados obtidos no conjunto de validação (decimação $D = 3$, divisão 50% treinamento / 50% validação, grau polinomial 3, atrasos `lags = 3`):
 
@@ -120,15 +117,13 @@ Resultados obtidos no conjunto de validação (decimação $D = 3$, divisão 50%
 | Machine Learning | Lasso Puro (filtro $L_1$) | 27 | 0,4089 | 0,8881 | 10,85 |
 | Machine Learning | Ridge (após filtro Lasso) | 27 | 0,5786 | 0,7761 | 16,14 |
 
-O modelo polinomial NARX identificado via FROLS/BIC atingiu desempenho estatisticamente comparável ao melhor modelo de *Machine Learning* (ElasticNet), porém com uma estrutura muito mais enxuta (**8 termos** vs. **27 termos**), favorecendo a interpretabilidade matemática e o embarque em controladores.
-
 ---
 
 ## Como Citar
 
 ```bibtex
 @mastersthesis{oliveira_neto_2026_narmax_eolica,
-  author  = {Luiz Carlos de Oliveira Neto},
+  author  = {Neto, L. C. O. N., Vicente, E. M., Martins, S. A. M.},
   title   = {Identifica{\c{c}}{\~a}o N{\~a}o Linear de um Emulador E{\'o}lico Atrav{\'e}s de Estruturas NARMAX e T{\'e}cnicas de Machine Learning},
   school  = {Universidade Federal de S{\~a}o Jo{\~a}o del-Rei / Centro Federal de Educa{\c{c}}{\~a}o Tecnol{\'o}gica de Minas Gerais (PPGEL)},
   year    = {2026},
